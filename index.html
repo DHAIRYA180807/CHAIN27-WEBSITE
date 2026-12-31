@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KGP CHAIN'27 — Annual Web3, Cryptography &amp; Systems Symposium | IIT Kharagpur</title>
+  <meta
+    name="description"
+    content="KGP CHAIN'27 is the flagship 3-day blockchain, cryptography, and distributed systems symposium hosted by the Kharagpur Blockchain Society at IIT Kharagpur. March 20–22, 2027."
+  />
+  <meta property="og:title" content="KGP CHAIN'27 — Kharagpur Blockchain Society" />
+  <meta
+    property="og:description"
+    content="Three days of zero-knowledge cryptography, smart contract security, distributed systems, and a 36-hour buildathon at IIT Kharagpur."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#08090D" />
+
+  <!-- Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308090D'/%3E%3Cpath d='M16 5l9 5.2v10.4L16 25.8 7 20.6V10.2L16 5z' fill='none' stroke='%23C6F135' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='15.4' r='3' fill='%23C6F135'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prevent theme flash before stylesheet paints -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kgp-chain-theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Minimal Boot Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__brand">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 3.5L27 9.85V22.55L16 28.9L5 22.55V9.85L16 3.5Z" stroke="currentColor" stroke-width="2" />
+          <path d="M16 9.5L21.6 12.75V19.25L16 22.5L10.4 19.25V12.75L16 9.5Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="16" cy="16" r="2.2" fill="currentColor" />
+        </svg>
+        <span class="mono">KGP CHAIN'27</span>
+      </div>
+      <div class="preloader__bar">
+        <div class="preloader__progress" id="preloaderProgress"></div>
+      </div>
+      <p class="preloader__status mono" id="preloaderStatus">SYNCING BLOCK #20270320…</p>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ==================== 1. NAVIGATION BAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#hero" class="navbar__brand" aria-label="KGP CHAIN'27 Home">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 3.5L27 9.85V22.55L16 28.9L5 22.55V9.85L16 3.5Z" stroke="currentColor" stroke-width="2" />
+          <path d="M16 9.5L21.6 12.75V19.25L16 22.5L10.4 19.25V12.75L16 9.5Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="16" cy="16" r="2.2" fill="currentColor" />
+        </svg>
+        <span class="navbar__title">
+          <strong>KGP CHAIN'27</strong>
+          <small class="mono">by KBS</small>
+        </span>
+      </a>
+
+      <nav class="navbar__links" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#schedule" class="nav-link">Schedule</a>
+        <a href="#speakers" class="nav-link">Speakers</a>
+        <a href="#activities" class="nav-link">Activities</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle light and dark theme"
+          title="Toggle theme"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a href="#register" class="btn btn--primary btn--sm navbar__cta">
+          Register
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7"></path>
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn mobile-toggle"
+          id="mobileToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span class="hamburger" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="container mobile-drawer__nav" aria-label="Mobile navigation">
+        <a href="#about" class="mobile-link"><span>01</span> About the Event</a>
+        <a href="#schedule" class="mobile-link"><span>02</span> Event Schedule</a>
+        <a href="#speakers" class="mobile-link"><span>03</span> Speakers</a>
+        <a href="#activities" class="mobile-link"><span>04</span> Workshops &amp; Events</a>
+        <a href="#faq" class="mobile-link"><span>05</span> FAQ</a>
+        <div class="mobile-drawer__footer">
+          <a href="#register" class="btn btn--primary btn--full">Register Now</a>
+          <p class="mono mobile-drawer__meta">MAR 20–22, 2027 · IIT KHARAGPUR</p>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="hero" id="hero" aria-label="Event introduction">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <div class="hero__top-meta reveal">
+          <span class="status-pill mono">
+            <span class="status-dot" aria-hidden="true"></span>
+            REGISTRATIONS OPEN · 4TH EDITION
+          </span>
+          <span class="hero__hash mono">EPOCH 2027 // IIT KHARAGPUR</span>
+        </div>
+
+        <h1 class="hero__title reveal">
+          KGP CHAIN<span class="accent-text">'27</span>
+        </h1>
+
+        <p class="hero__tagline reveal">
+          Architect the decentralized future. Three days of applied cryptography,
+          protocol engineering, smart contract security, and a 36-hour campus buildathon.
+        </p>
+
+        <div class="hero__meta-row reveal">
+          <div class="hero-meta-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span><strong>March 20–22, 2027</strong> · 09:00 IST</span>
+          </div>
+          <div class="hero-meta-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span><strong>Kalidas Auditorium</strong> &amp; Nalanda Complex</span>
+          </div>
+        </div>
+
+        <div class="hero__actions reveal">
+          <a href="#register" class="btn btn--primary btn--lg">
+            Register Now
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"></path>
+            </svg>
+          </a>
+          <a href="#schedule" class="btn btn--secondary btn--lg">
+            Explore Schedule
+          </a>
+          <button type="button" class="btn btn--ghost btn--lg" id="downloadIcsHero">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Save to Calendar
+          </button>
+        </div>
+
+        <!-- Bonus: Live Countdown Timer -->
+        <div class="countdown-panel reveal" aria-label="Countdown to KGP CHAIN'27">
+          <div class="countdown-panel__label">
+            <span class="mono">COUNTDOWN TO OPENING KEYNOTE</span>
+            <span class="mono muted" id="countdownTargetLabel">20 MAR 2027 · 09:00 IST</span>
+          </div>
+          <div class="countdown-grid" role="timer" aria-live="off">
+            <div class="countdown-unit">
+              <span class="countdown-value mono" id="cdDays">00</span>
+              <span class="countdown-caption mono">DAYS</span>
+            </div>
+            <span class="countdown-sep mono" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-value mono" id="cdHours">00</span>
+              <span class="countdown-caption mono">HOURS</span>
+            </div>
+            <span class="countdown-sep mono" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-value mono" id="cdMinutes">00</span>
+              <span class="countdown-caption mono">MINUTES</span>
+            </div>
+            <span class="countdown-sep mono" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-value mono" id="cdSeconds">00</span>
+              <span class="countdown-caption mono">SECONDS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event Metrics Strip -->
+      <div class="metrics-strip">
+        <div class="container metrics-strip__grid">
+          <div class="metric-item">
+            <span class="metric-item__value">1,200<span class="accent-text">+</span></span>
+            <span class="metric-item__label mono">STUDENT BUILDERS</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-item__value">₹5L<span class="accent-text">+</span></span>
+            <span class="metric-item__label mono">PRIZES &amp; BOUNTIES</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-item__value">18</span>
+            <span class="metric-item__label mono">TALKS &amp; WORKSHOPS</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-item__value">36<span class="accent-text">h</span></span>
+            <span class="metric-item__label mono">LIVE BUILDATHON</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT THE EVENT ==================== -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow mono">01 // ABOUT THE SYMPOSIUM</span>
+          <h2 class="section-title">Built for engineers, researchers, and curious minds.</h2>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__visual reveal">
+            <div class="media-frame">
+              <img
+                src="assets/images/symposium-hero-art.jpg"
+                alt="Interlocking smoked obsidian glass cubes representing cryptographic blocks and distributed systems"
+                loading="lazy"
+                width="960"
+                height="720"
+              />
+              <div class="media-frame__caption mono">
+                <span>FIG 01. CONSENSUS LATTICE</span>
+                <span>KHARAGPUR · 22.3149° N</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about__copy reveal">
+            <p class="about__lead">
+              <strong>KGP CHAIN'27</strong> is the flagship annual Web3 and distributed systems
+              symposium hosted by the <strong>Kharagpur Blockchain Society (KBS)</strong> at
+              IIT Kharagpur.
+            </p>
+            <p>
+              Moving past hype cycles, our 2027 edition puts real engineering front and center —
+              from writing your first zero-knowledge circuit to dissecting live smart contract
+              exploits and shipping verifiable applications inside a 36-hour campus buildathon.
+            </p>
+            <p>
+              Whether you are taking your first step into blockchain fundamentals or designing
+              low-latency consensus protocols, you will leave with working code, sharp feedback
+              from protocol engineers, and a community of builders across India.
+            </p>
+
+            <ul class="about__highlights">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Free entry passes for verified students with valid college ID.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Hands-on labs with mentorship from security auditors &amp; core devs.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Meals, event merch kit, and verified participation certificates included.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3 Core Pillars -->
+        <div class="pillars-grid reveal">
+          <article class="pillar-card">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <span class="pillar-card__index mono">PILLAR 01</span>
+            <h3>Protocol Security</h3>
+            <p>
+              Deep-dive into real exploit post-mortems, fuzzing workflows, and formal
+              verification through interactive CTF challenges.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+                <line x1="14" y1="4" x2="10" y2="20"></line>
+              </svg>
+            </div>
+            <span class="pillar-card__index mono">PILLAR 02</span>
+            <h3>Applied Cryptography</h3>
+            <p>
+              Write zero-knowledge proofs, explore threshold signatures, and build
+              privacy-preserving systems without hand-waving math.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <span class="pillar-card__index mono">PILLAR 03</span>
+            <h3>36-Hour Buildathon</h3>
+            <p>
+              Team up, ship production-grade prototypes, and pitch to technical judges,
+              ecosystem leads, and early-stage founders on Demo Day.
+            </p>
+          </article>
+        </div>
+
+        <!-- Focus Track Tags Marquee -->
+        <div class="track-ticker" aria-label="Symposium focus tracks">
+          <div class="track-ticker__track mono">
+            <span>Zero-Knowledge Proofs</span><i>◆</i>
+            <span>Smart Contract Security</span><i>◆</i>
+            <span>Layer 2 Rollups</span><i>◆</i>
+            <span>MEV &amp; Consensus</span><i>◆</i>
+            <span>Rust &amp; Solidity</span><i>◆</i>
+            <span>Account Abstraction</span><i>◆</i>
+            <span>Verifiable Compute</span><i>◆</i>
+            <span>DeFi Mechanics</span><i>◆</i>
+            <span>Zero-Knowledge Proofs</span><i>◆</i>
+            <span>Smart Contract Security</span><i>◆</i>
+            <span>Layer 2 Rollups</span><i>◆</i>
+            <span>MEV &amp; Consensus</span><i>◆</i>
+            <span>Rust &amp; Solidity</span><i>◆</i>
+            <span>Account Abstraction</span><i>◆</i>
+            <span>Verifiable Compute</span><i>◆</i>
+            <span>DeFi Mechanics</span><i>◆</i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. EVENT SCHEDULE ==================== -->
+    <section class="section section--alt schedule" id="schedule">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow mono">02 // EVENT SCHEDULE</span>
+            <h2 class="section-title">Three days, engineered end to end.</h2>
+          </div>
+          <div class="schedule-summary mono" id="savedCountPill" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span id="savedCountText">0 saved</span>
+          </div>
+        </div>
+
+        <!-- Day Switcher Tabs + Track Filter Pills -->
+        <div class="schedule-controls reveal">
+          <div class="day-tabs" role="tablist" aria-label="Event days">
+            <button type="button" class="day-tab is-active" role="tab" aria-selected="true" data-day="day1">
+              <span class="mono">DAY 01</span>
+              <strong>Mar 20 · Opening</strong>
+            </button>
+            <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="day2">
+              <span class="mono">DAY 02</span>
+              <strong>Mar 21 · Deep Dive</strong>
+            </button>
+            <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="day3">
+              <span class="mono">DAY 03</span>
+              <strong>Mar 22 · Demo Day</strong>
+            </button>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter sessions by type">
+            <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+            <button type="button" class="filter-pill" data-filter="keynote">Keynote</button>
+            <button type="button" class="filter-pill" data-filter="workshop">Workshop</button>
+            <button type="button" class="filter-pill" data-filter="competition">Competition</button>
+            <button type="button" class="filter-pill" data-filter="panel">Panel</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Timeline Container (Rendered via JS) -->
+        <div class="timeline" id="scheduleTimeline" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SPEAKERS & ACTIVITIES ==================== -->
+    <section class="section speakers" id="speakers">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow mono">03 // SPEAKERS</span>
+            <h2 class="section-title">Voices from the protocol frontier.</h2>
+          </div>
+          <p class="section-sub">
+            Click any speaker card to view their full bio, research focus, and session slot.
+          </p>
+        </div>
+
+        <!-- Speaker Cards Grid (Rendered via JS) -->
+        <div class="speakers-grid" id="speakersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Activities / Workshops & Competitions -->
+    <section class="section section--alt activities" id="activities">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow mono">04 // WORKSHOPS &amp; COMPETITIONS</span>
+            <h2 class="section-title">Hands-on tracks built for shipping.</h2>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter activities">
+            <button type="button" class="filter-pill is-active" data-activity-filter="all">All Tracks</button>
+            <button type="button" class="filter-pill" data-activity-filter="workshop">Workshops</button>
+            <button type="button" class="filter-pill" data-activity-filter="competition">Competitions</button>
+            <button type="button" class="filter-pill" data-activity-filter="networking">Community</button>
+          </div>
+        </div>
+
+        <!-- Activity Cards Grid (Rendered via JS) -->
+        <div class="activities-grid" id="activitiesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. FAQ SECTION (BONUS) ==================== -->
+    <section class="section faq" id="faq">
+      <div class="container faq__layout">
+        <div class="faq__intro reveal">
+          <span class="eyebrow mono">05 // FAQ</span>
+          <h2 class="section-title">Frequently asked questions.</h2>
+          <p class="section-sub">
+            Everything you need to know about passes, team formation, prerequisites,
+            and attending on campus at IIT Kharagpur.
+          </p>
+          <div class="faq__contact-card">
+            <span class="mono">STILL HAVE QUESTIONS?</span>
+            <p>Reach the organizing team directly for accommodation, bulk college passes, or sponsorship queries.</p>
+            <a href="mailto:hello@kgpchain.in" class="inline-link mono">
+              hello@kgpchain.in
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Accordion (Rendered via JS) -->
+        <div class="faq-list reveal" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. REGISTRATION FORM ==================== -->
+    <section class="section section--alt register" id="register">
+      <div class="container">
+        <div class="register__layout">
+          <!-- Left Info Column -->
+          <div class="register__info reveal">
+            <span class="eyebrow mono">06 // REGISTRATION</span>
+            <h2 class="section-title">Claim your symposium pass.</h2>
+            <p class="section-sub">
+              Seats for hands-on workshops and the 36-hour Buildathon are capped to keep
+              mentor ratios high. Reserve your spot in under a minute.
+            </p>
+
+            <div class="pass-perks">
+              <div class="perk-row">
+                <span class="perk-row__badge mono">01</span>
+                <div>
+                  <strong>All-Access Keynotes &amp; Panels</strong>
+                  <p>Full 3-day entry to Kalidas Auditorium sessions and fireside chats.</p>
+                </div>
+              </div>
+              <div class="perk-row">
+                <span class="perk-row__badge mono">02</span>
+                <div>
+                  <strong>Reserved Workshop Bench</strong>
+                  <p>Guaranteed hands-on seat, starter repositories, and live lab support.</p>
+                </div>
+              </div>
+              <div class="perk-row">
+                <span class="perk-row__badge mono">03</span>
+                <div>
+                  <strong>Buildathon &amp; Swag Kit</strong>
+                  <p>Meals, coffee, official KGP CHAIN'27 tee, and verifiable e-certificate.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="seat-meter" aria-label="Seat availability">
+              <div class="seat-meter__top mono">
+                <span>PASSES CLAIMED</span>
+                <span id="seatCountText">942 / 1,200</span>
+              </div>
+              <div class="seat-meter__track">
+                <div class="seat-meter__fill" id="seatMeterFill" style="width: 78.5%"></div>
+              </div>
+              <p class="seat-meter__note mono">Early-access batch closes March 10, 2027.</p>
+            </div>
+          </div>
+
+          <!-- Right Form / Confirmation Card -->
+          <div class="register__card reveal">
+            <form id="registrationForm" novalidate>
+              <div class="form-row form-row--two">
+                <div class="field">
+                  <label for="fullName">Full Name <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="e.g. Ananya Sharma"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="field-error" id="fullNameError" role="alert"></span>
+                </div>
+
+                <div class="field">
+                  <label for="email">Email Address <span class="req">*</span></label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@iitkgp.ac.in"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="field-error" id="emailError" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-row form-row--two">
+                <div class="field">
+                  <label for="phone">Phone Number <span class="req">*</span></label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="+91 98765 43210"
+                    autocomplete="tel"
+                    required
+                  />
+                  <span class="field-error" id="phoneError" role="alert"></span>
+                </div>
+
+                <div class="field">
+                  <label for="institution">College / Organization <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="institution"
+                    name="institution"
+                    placeholder="IIT Kharagpur"
+                    required
+                  />
+                  <span class="field-error" id="institutionError" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="selectedEvent">Primary Event / Track <span class="req">*</span></label>
+                <div class="select-wrap">
+                  <select id="selectedEvent" name="selectedEvent" required>
+                    <option value="">Select an event or track…</option>
+                    <option value="Full Symposium Pass (All 3 Days)">Full Symposium Pass (All 3 Days)</option>
+                    <option value="36-Hour KGP Buildathon">36-Hour KGP Buildathon</option>
+                    <option value="Zero-Knowledge Proof Bootcamp">Zero-Knowledge Proof Bootcamp</option>
+                    <option value="Smart Contract CTF: Break the Vault">Smart Contract CTF: Break the Vault</option>
+                    <option value="Solana &amp; Rust Systems Lab">Solana &amp; Rust Systems Lab</option>
+                    <option value="MEV &amp; DeFi Economics Workshop">MEV &amp; DeFi Economics Workshop</option>
+                    <option value="Campus Demo Day &amp; Office Hours">Campus Demo Day &amp; Office Hours</option>
+                  </select>
+                </div>
+                <span class="field-error" id="selectedEventError" role="alert"></span>
+              </div>
+
+              <div class="form-row form-row--two">
+                <fieldset class="field">
+                  <legend>Experience Level <span class="req">*</span></legend>
+                  <div class="segmented-pills" role="radiogroup" aria-label="Experience level">
+                    <label class="seg-pill">
+                      <input type="radio" name="experience" value="Beginner" checked />
+                      <span>Beginner</span>
+                    </label>
+                    <label class="seg-pill">
+                      <input type="radio" name="experience" value="Intermediate" />
+                      <span>Intermediate</span>
+                    </label>
+                    <label class="seg-pill">
+                      <input type="radio" name="experience" value="Advanced" />
+                      <span>Advanced</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="field">
+                  <legend>Participation Mode</legend>
+                  <div class="segmented-pills" role="radiogroup" aria-label="Participation mode">
+                    <label class="seg-pill">
+                      <input type="radio" name="mode" value="Solo" checked />
+                      <span>Solo</span>
+                    </label>
+                    <label class="seg-pill">
+                      <input type="radio" name="mode" value="Team" />
+                      <span>Team (2–4)</span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="field team-field" id="teamField" hidden>
+                <label for="teamName">Team Name <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="teamName"
+                  name="teamName"
+                  placeholder="e.g. ZeroKnowledge Ninjas"
+                />
+                <span class="field-error" id="teamNameError" role="alert"></span>
+              </div>
+
+              <div class="field field--checkbox">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="terms" name="terms" required />
+                  <span class="checkbox-custom" aria-hidden="true"></span>
+                  <span>
+                    I agree to follow the KGP CHAIN'27 Code of Conduct and receive event
+                    schedule updates via email.
+                  </span>
+                </label>
+                <span class="field-error" id="termsError" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--lg btn--full" id="submitBtn">
+                <span class="btn-label">Confirm Registration</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg>
+              </button>
+              <p class="form-note mono">
+                * Demo submission is stored locally in your browser. Zero spam, instant pass confirmation.
+              </p>
+            </form>
+
+            <!-- Confirmation Pass Card (Shown on Successful Submission) -->
+            <div class="confirmation-pass" id="confirmationPass" hidden aria-live="polite">
+              <div class="confirmation-pass__status">
+                <span class="success-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <div>
+                  <span class="mono confirmation-pass__kicker">TRANSACTION CONFIRMED</span>
+                  <h3>You're registered for KGP CHAIN'27!</h3>
+                </div>
+              </div>
+
+              <div class="ticket-box">
+                <div class="ticket-box__head">
+                  <span class="mono">DIGITAL ENTRY PASS</span>
+                  <button type="button" class="copy-id-btn mono" id="copyTicketBtn" title="Copy Ticket ID">
+                    <span id="ticketId">KBS-2027-XXXX</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                  </button>
+                </div>
+
+                <dl class="ticket-box__grid">
+                  <div>
+                    <dt class="mono">ATTENDEE</dt>
+                    <dd id="confirmName">—</dd>
+                  </div>
+                  <div>
+                    <dt class="mono">EMAIL</dt>
+                    <dd id="confirmEmail">—</dd>
+                  </div>
+                  <div>
+                    <dt class="mono">SELECTED TRACK</dt>
+                    <dd id="confirmEvent">—</dd>
+                  </div>
+                  <div>
+                    <dt class="mono">LEVEL / MODE</dt>
+                    <dd id="confirmMeta">—</dd>
+                  </div>
+                </dl>
+
+                <div class="ticket-box__hash mono">
+                  <span>TX HASH</span>
+                  <span id="confirmHash">0x0000…0000</span>
+                </div>
+              </div>
+
+              <p class="confirmation-pass__hint">
+                A simulated confirmation summary has been saved to this device. Save the calendar invite below so you don't miss the opening keynote.
+              </p>
+
+              <div class="confirmation-pass__actions">
+                <button type="button" class="btn btn--primary" id="downloadIcsConfirm">
+                  Add to Calendar (.ics)
+                </button>
+                <button type="button" class="btn btn--secondary" id="registerAnotherBtn">
+                  Register Another
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand-col">
+          <a href="#hero" class="navbar__brand">
+            <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 3.5L27 9.85V22.55L16 28.9L5 22.55V9.85L16 3.5Z" stroke="currentColor" stroke-width="2" />
+              <path d="M16 9.5L21.6 12.75V19.25L16 22.5L10.4 19.25V12.75L16 9.5Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="16" cy="16" r="2.2" fill="currentColor" />
+            </svg>
+            <span class="navbar__title">
+              <strong>KGP CHAIN'27</strong>
+              <small class="mono">Kharagpur Blockchain Society</small>
+            </span>
+          </a>
+          <p class="footer__about">
+            Annual Web3, cryptography, and distributed systems symposium hosted by students
+            of IIT Kharagpur. Advancing open-source research and builder education since 2023.
+          </p>
+          <div class="social-row" aria-label="Social media links">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="social-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+              </svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"></path>
+              </svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord" class="social-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__links-col">
+          <h3 class="mono">NAVIGATION</h3>
+          <ul>
+            <li><a href="#about">About the Event</a></li>
+            <li><a href="#schedule">Event Schedule</a></li>
+            <li><a href="#speakers">Speakers</a></li>
+            <li><a href="#activities">Workshops &amp; Events</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#register">Register Now</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__links-col">
+          <h3 class="mono">VENUE</h3>
+          <address>
+            Kalidas Auditorium &amp;<br />
+            Nalanda Lecture Complex<br />
+            Indian Institute of Technology Kharagpur<br />
+            West Bengal 721302, India
+          </address>
+          <p class="footer__dates mono">MAR 20–22, 2027 · 09:00 IST</p>
+        </div>
+
+        <div class="footer__links-col">
+          <h3 class="mono">CONTACT</h3>
+          <ul>
+            <li><a href="mailto:hello@kgpchain.in">hello@kgpchain.in</a></li>
+            <li><a href="mailto:sponsorship@kgpchain.in">sponsorship@kgpchain.in</a></li>
+            <li><a href="tel:+913222255221">+91 3222 255 221</a></li>
+          </ul>
+          <a href="#hero" class="back-to-top mono">
+            Back to Top ↑
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="mono">© 2027 Kharagpur Blockchain Society (KBS). All rights reserved.</p>
+        <p class="mono muted">Web Team Selection 2027 · Sample Event Concept</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Speaker Bio Modal -->
+  <div class="modal" id="speakerModal" role="dialog" aria-modal="true" aria-labelledby="modalSpeakerName" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog">
+      <button type="button" class="icon-btn modal__close" data-close-modal aria-label="Close speaker bio">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal__body" id="speakerModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
